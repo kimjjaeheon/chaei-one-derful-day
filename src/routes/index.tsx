@@ -125,7 +125,7 @@ function Index() {
         {/* Gallery */}
         <section className="px-8 py-16">
           <Reveal>
-            <SectionTitle en="Gallery" ko="채이의 일 년" />
+            <SectionTitle en="Gallery" ko="채이의 첫 번째 생일" />
             <div className="grid grid-cols-2 gap-2">
               {photos.gallery.map((src, i) =>
                 src ? (

@@ -13,7 +13,7 @@ import { normalizeSiteUrl, ogImageUrl } from "@/lib/og";
 const title = `${invitation.baby.name} 첫 번째 생일에 초대합니다`;
 const description = `${invitation.dateLabel} · ${invitation.venue.name}`;
 // Set at build time by the GitHub Pages workflow (e.g. https://<user>.github.io/<repo>).
-const rawSiteUrl = import.meta.env["VITE_SITE_URL"] as string | undefined;
+const rawSiteUrl = (import.meta.env["VITE_SITE_URL"] as string | undefined) || "https://chaei-one-derful-day.lovable.app";
 const siteUrl = normalizeSiteUrl(rawSiteUrl);
 const ogImage = ogImageUrl(rawSiteUrl, invitation.photos.thumbnail);
 
@@ -36,6 +36,7 @@ export const Route = createFileRoute("/")({
           ]
         : []),
     ],
+    links: siteUrl ? [{ rel: "canonical", href: siteUrl }] : [],
   }),
   component: Index,
 });
